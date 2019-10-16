@@ -80,6 +80,70 @@ const getVisibleExpenses = (expenses, {text, sortBy, startDate, endDate}) => {
 
 ```
 
+5. To able to display all the expenses we will connect our component to redux store using connect() function and then we will create a high order component called mapStateToProps to pull all the expenses like so;
+
+```js
+
+import React from 'react';
+import { connect} from 'react-redux';
+import ExpensesListItem from '../ExpensesList/ExpensesListItem'
+import getVisisbleExpenses from '../../selectors/expenses-selectors';
+import ExpenseListFilters from '../ExpenseListFilters'
+
+const ExpensesList = ({expenses}) => {
+    console.log('ExpensesList', expenses)
+    return (
+        <div>
+            <h1>ExpensesList</h1>
+            <ExpenseListFilters/>
+            <p>Total Expenses : {expenses.length}</p>
+            {expenses.map((expense) => (
+                <ExpensesListItem key = {expense.id}  expense = {expense}/>
+            ))}
+        </div>
+    );
+};
+
+const mapStateToProps = (state) => {
+    console.log('MAP', state)
+    return {
+        expenses: state.expenses
+    }
+}
+export default connect(mapStateToProps) (ExpensesList);
+```
+
+6. At this point our getVisisbleExpenses function has not been dispatch to our redux store to gives us data based on our filtering so what we will do is we will import the function and pass the data from mapStateToProps to the function because that functions takes two arguments thus expenses and filters so will pass that data to the getVisisbleExpenses and that functions will return data base on our filtering from the user
 
 
+```js
+import React from 'react';
+import { connect} from 'react-redux';
+import ExpensesListItem from '../ExpensesList/ExpensesListItem'
+import selectedMethod from '../../selectors/expenses-selectors';
+import ExpenseListFilters from '../ExpenseListFilters'
+
+const ExpensesList = ({expenses}) => {
+    console.log('ExpensesList', expenses)
+    return (
+        <div>
+            <h1>ExpensesList</h1>
+            <ExpenseListFilters/>
+            <p>Total Expenses : {expenses.length}</p>
+            {expenses.map((expense) => (
+                <ExpensesListItem key = {expense.id}  expense = {expense}/>
+            ))}
+        </div>
+    );
+};
+
+const mapStateToProps = (state) => {
+    console.log('MAP', state)
+    return {
+        expenses: getVisisbleExpenses(state.expenses, state.filters)
+    }
+}
+export default connect(mapStateToProps) (ExpensesList);
+
+```
  
