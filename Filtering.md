@@ -55,5 +55,31 @@ const rootReducer = combineReducers({
 const store = createStore(rootReducer);
 ```
 
-3. At this point the store comprises of expenses and the filters data
+3. At this point, the store comprises of expenses and the filters data
+
+4. Next, we have to filter the store to return a different data other than the original data so we have to create a function that will take our filtering and sorting logic and we will dispatch that function to the store to return our data based  on our filtering
+
+### function to filter and sort the data in the store
+
+```js
+const getVisibleExpenses = (expenses, {text, sortBy, startDate, endDate}) => {
+    return expenses.filter((expense) => {
+      const startDateMatch = typeof startDate !== 'number' || expense.createdAt >= startDate;
+      const endDateMatch = typeof endDate !== 'number' || expense.createdAt <= endDate;
+      const textMatch = expense.description.toLowerCase().includes(text.toLowerCase());
+      return startDateMatch && endDateMatch && textMatch
+    }).sort((a, b) => {
+      if(sortBy === 'date'){
+        return a.createdAt < b.createdAt ? 1: -1;
+      }else if(sortBy === 'amount') {
+        return a.amount < b.amount ? 1: -1;
+      }
+      
+    });
+  };
+
+```
+
+
+
  
