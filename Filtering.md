@@ -147,3 +147,4 @@ export default connect(mapStateToProps) (ExpensesList);
 
 ```
  
+7. Anytime any values from expenses or filters reducers changes our store re-renders to return new data, and that's fantastic!!!!!1
